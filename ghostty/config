@@ -20,7 +20,6 @@ minimum-contrast = 1.5
 # -----------------------------------------------------------------------------
 
 font-family = "MesloLGS Nerd Font Mono"
-font-family = "JetBrains Mono"
 
 font-size = 16
 
