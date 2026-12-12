@@ -55,13 +55,11 @@
 
 # --- TAP (Additional Homebrew Repositories) ---
 # Tap = extra repository of Homebrew formulas.
-# hashicorp/tap = terraform and HashiCorp tools.
-# anomalyco/tap = opencode-v2 (OpenCode CLI).
+# hashicorp/tap = terraform and HashiCorp tools (terraform is NOT in homebrew-core).
 # sikarugir-app/sikarugir = sikarugir (Windows porting tool).
 
 - tap:
     - hashicorp/tap
-    - anomalyco/tap # opencode-v2
     - sikarugir-app/sikarugir # sikarugir (Wine/Windows app porting)
 
 # --- TRUST TAPS ---
@@ -74,7 +72,7 @@
 # so it also declares these taps with "trusted: true" — keep all three places in sync.
 
 - shell:
-    - command: "brew trust --tap hashicorp/tap anomalyco/tap sikarugir-app/sikarugir || true"
+    - command: "brew trust --tap hashicorp/tap sikarugir-app/sikarugir || true"
       description: "Trust declared Homebrew taps"
 
 # --- BREW (Formulae) - CLI Tools ---
@@ -95,6 +93,7 @@
     - fd # "find" modern and faster (fd)
     - direnv # Auto-load env per project (.envrc)
     - tree # Directory tree view
+    - unar # Extract .rar/.7z/.zip archives (keeps original file metadata)
     - lftp # Advanced file transfer
     - ffmpeg # Media processing (needed by many tools)
     - speedtest-go # Internet speed test (speedtest.net)
@@ -127,7 +126,7 @@
     - lazygit # TUI for git -Stage, commit, push, branch, etc
     - neovim # Modern text editor (fork of vim)
     - starship # Prompt cross-shell - shows info of Git, K8s, etc
-    - anomalyco/tap/opencode-v2 # AI coding agent (installs the `opencode` binary)
+    - opencode # AI coding agent (homebrew-core formula, installs the `opencode` binary)
     - infisical # Secrets manager CLI
     # ZSH Plugins
     - zsh-autosuggestions
@@ -139,7 +138,7 @@
     - terraform-docs # Generates docs for tf modules
 
     # NOTE: Python/Go/Node runtimes come from mise (see mise/config.toml), not brew.
-    # Do NOT declare a python@X.Y formula here. python@3.13 is installed only as the
+    # Do NOT declare a python@X.Y formula here. python@3.14 is installed only as the
     # declared dependency of the gcloud-cli cask (gcloud itself uses its bundled
     # Python), the Homebrew sync keeps it as a cask dependency, and any other
     # python@X.Y formula is a leftover that the sync uninstalls.

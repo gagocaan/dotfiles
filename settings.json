@@ -21,7 +21,9 @@
         "https://opencode.ai/": true,
         "https://raw.githubusercontent.com/devcontainers/spec/": true,
         "https://raw.githubusercontent.com/microsoft/vscode/": true,
+        "https://schema.railpack.com": true,
         "https://schemastore.azurewebsites.net/": true,
+        "https://spec.openapis.org/": true,
         "https://www.schemastore.org/": true
     },
     "python.analysis.typeCheckingMode": "basic",
@@ -38,5 +40,7 @@
     "terminal.integrated.initialHint": false,
     "terminal.integrated.mouseWheelScrollSensitivity": 3,
     "workbench.colorTheme": "Dracula Theme",
-    "workbench.startupEditor": "none"
+    "workbench.startupEditor": "none",
+    "claudeCode.hideOnboarding": true,
+    "chat.agent.enabled": false
 }

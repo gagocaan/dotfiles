@@ -177,6 +177,43 @@ fi
 # ==============================================================================
 bindkey -e
 
+# ==============================================================================
+# 8. Others
+# ==============================================================================
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
+
+# Orca (the Gitea token is NOT stored here: it lives in ~/.config/orca/env,
+# outside the repo and sourced only if present)
+export ORCA_GITEA_API_BASE_URL="https://git.gulupa.duckdns.org"
+[ -f "$HOME/.config/orca/env" ] && source "$HOME/.config/orca/env"
+
+# Claude Code
+export CLAUDE_CODE_ATTRIBUTION_HEADER=0
+
+# Claude Code + LM Studio (the ANTHROPIC_* vars are scoped to this wrapper only)
+function claude-local() {
+    local model_name
+
+    # Detectar el primer modelo cargado
+    model_name=$(lms ps --json 2>/dev/null | jq -r '
+        if type == "array" then
+            .[0].identifier // .[0].modelKey // empty
+        else
+            empty
+        end
+    ')
+
+    if [[ -z "$model_name" ]]; then
+        echo "Error: No se detectó un modelo cargado en LM Studio."
+        echo "Comprueba el servidor y ejecuta: lms ps"
+        return 1
+    fi
+
+    echo "Conectando Claude Code a LM Studio: $model_name"
+
+    ANTHROPIC_BASE_URL="http://127.0.0.1:1234" \
+    ANTHROPIC_AUTH_TOKEN="lmstudio" \
+        claude --model "$model_name" "$@"
+}

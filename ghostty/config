@@ -35,8 +35,8 @@ font-thicken-strength = 15
 # Window
 # -----------------------------------------------------------------------------
 
-window-width = 163
-window-height = 48
+window-width = 162
+window-height = 47
 
 # More balanced than the current 10 x 20.
 window-padding-x = 14
@@ -77,6 +77,9 @@ macos-option-as-alt = true
 # Mouse support for inline command editing — click to position cursor in long commands
 cursor-click-to-move = true
 mouse-hide-while-typing = true
+
+# In 1.4 the macOS default became `none`; keep copy-on-select to the system clipboard
+copy-on-select = clipboard
 
 
 # -----------------------------------------------------------------------------

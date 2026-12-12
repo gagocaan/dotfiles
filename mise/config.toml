@@ -1,10 +1,8 @@
 [tools]
 go = "1.27"
-python = "3.14"
+python = "3.15"
 node = "26"
 
 [settings]
 # Automatically install missing tools on mise install
 auto_install = true
-# Keep downloaded archives to avoid re-downloading
-always_keep_download = true
